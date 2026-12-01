@@ -487,3 +487,75 @@ body {
   .opp-hand .card + .card { margin-left: calc(var(--cw) * -.12); }
   .opp-hand { gap: 0; }
 }
+
+/* ---------- lobby 3D still life ---------- */
+.lobby-3d { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity .6s ease-out; }
+.lobby-3d.ready { opacity: 1; }
+#lobby > .lobby-inner { position: relative; z-index: 1; }
+.has-3d .title-cards { display: none; }
+.has-3d .lobby-inner { align-items: end; min-height: calc(100dvh - 48px); }
+.has-3d .title-block { padding-top: 22px; }
+
+/* ---------- lantern-lit table: one light source above the centre ---------- */
+body {
+  background-image:
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 226, 170, .2), transparent 70%),
+    radial-gradient(ellipse 120% 95% at 50% 45%, transparent 45%, rgba(24, 16, 6, .55)),
+    url("img/tatami.svg");
+  background-size: auto, auto, 560px 560px;
+}
+/* cards: paper thickness lip + tight contact shadow falling away from the lamp */
+.card { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .45), 0 1.5px 0 #1c1718, 0 2px 3px rgba(20, 12, 4, .35), 0 7px 12px -6px rgba(20, 12, 4, .45); }
+.card.back { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .5), 0 1.5px 0 rgba(0, 0, 0, .55), 0 2px 3px rgba(20, 12, 4, .35), 0 7px 12px -6px rgba(20, 12, 4, .4); }
+.my-hand .card { transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out); }
+.my-hand.active .card:hover { transform: translateY(-8px); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .45), 0 1.5px 0 #1c1718, 0 14px 22px -8px rgba(20, 12, 4, .55); }
+.my-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 2.5px #f2c25a, 0 1.5px 0 #1c1718, 0 20px 26px -10px rgba(20, 12, 4, .6); }
+.field .card.match { box-shadow: 0 0 0 2.5px #f2c25a, 0 1.5px 0 #1c1718, 0 8px 14px -6px rgba(20, 12, 4, .5); }
+.cap-row .card { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .5), 1px 0 2px rgba(20, 8, 4, .35); }
+.card .mk { font-size: max(8px, calc(var(--cw) * .13)); padding: .12em .22em; background: rgba(250, 244, 230, .82); box-shadow: none; border-radius: 2px; }
+
+/* felt lies flat: texture, darker hems, only a contact edge */
+.side .caps {
+  background-color: #a8383a;
+  background-image: url("img/felt.svg"), radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 190, 170, .12), transparent 70%);
+  box-shadow: inset 0 0 0 4px rgba(60, 10, 10, .14), inset 0 0 22px rgba(50, 8, 8, .35), 0 1px 1px rgba(0, 0, 0, .35), 0 3px 6px -3px rgba(20, 8, 4, .4);
+  border-radius: 3px;
+}
+.cap-group { border-bottom-color: rgba(40, 6, 6, .2); }
+
+/* rug: woven cotton, fringe, flat on the mat */
+.board {
+  background-color: #e6c1aa;
+  background-image: url("img/rug.svg"), linear-gradient(125deg, #e3b2aa 0%, #e8c2a8 45%, #e0cb94 100%);
+  box-shadow: 0 0 0 1px rgba(80, 40, 20, .12), 0 1px 1px rgba(0, 0, 0, .25), 0 6px 12px -8px rgba(30, 18, 6, .5);
+  border-radius: 2px;
+}
+.board::before, .board::after { background: repeating-linear-gradient(180deg, #efdccb 0 2px, rgba(239, 220, 203, .35) 2px 3px, transparent 3px 4px); }
+.deck .card.back { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .5), 1px 1px 0 #1c1718, 2px 2px 0 #d6c9b3, 3px 3px 0 #1c1718, 4px 4px 0 #cfc1aa, 5px 5px 0 #1c1718, 6px 7px 10px -2px rgba(20, 12, 4, .45); }
+
+/* quieter plaques instead of pills */
+.player-tag, .round-info, .status:not(:empty) { border-radius: 8px; background: rgba(36, 30, 22, .72); }
+.reach { border-radius: 4px; background: rgba(250, 245, 234, .9); box-shadow: 0 0 0 1px rgba(80, 50, 20, .1), 0 4px 10px -6px rgba(30, 18, 6, .4); }
+.reach .bar { height: 3px; }
+
+/* turning a card over from the pile */
+.deck .drawn { animation: flipIn .42s var(--ease-out) both; transform-origin: 50% 50%; }
+@keyframes flipIn {
+  0% { transform: perspective(700px) rotateY(-90deg) translateX(-30%); filter: brightness(.6); }
+  100% { transform: perspective(700px) rotateY(0) translateX(0); filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) { .deck .drawn { animation: none; } }
+body {
+  background-image:
+    radial-gradient(ellipse 55% 50% at 50% 44%, rgba(255, 222, 160, .22), transparent 72%),
+    radial-gradient(ellipse 115% 95% at 50% 46%, transparent 38%, rgba(22, 14, 4, .72)),
+    linear-gradient(rgba(60, 44, 14, .14), rgba(60, 44, 14, .14)),
+    url("img/tatami.svg");
+  background-size: auto, auto, auto, 560px 560px;
+}
+.side .caps { background-color: #9b3334; }
+.cap-row .slot { border-color: rgba(255, 225, 215, .2); }
+@media (max-width: 860px) {
+  .has-3d .lobby-inner { align-items: start; min-height: 0; padding-top: 38vh; }
+  #lobby { place-items: start center; }
+}

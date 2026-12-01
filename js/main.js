@@ -495,7 +495,19 @@ function guide() {
 }
 
 // ---------------- screens ----------------
+let lobby3d = null;
+function startLobby3D() {
+  if (matchMedia('(max-width: 380px)').matches) return;
+  import('./lobby3d.js?v=7').then((m) => {
+    lobby3d = m;
+    if ($('#lobby').classList.contains('hidden')) return;
+    return m.mountLobby3D($('#lobby')).then((ok) => document.body.classList.toggle('has-3d', !!ok));
+  }).catch(() => document.body.classList.remove('has-3d'));
+}
+function stopLobby3D() { lobby3d?.unmountLobby3D(); document.body.classList.remove('has-3d'); }
+
 function enterTable() {
+  stopLobby3D();
   closeModal();
   selected = null;
   view = null;
@@ -516,6 +528,7 @@ function leave() {
   $('#table').classList.add('hidden');
   $('#lobby').classList.remove('hidden');
   showLobbyMain();
+  startLobby3D();
   history.replaceState(null, '', location.pathname);
 }
 
@@ -708,6 +721,7 @@ function initLobby() {
 
 initLobby();
 preloadArt();
+startLobby3D();
 document.addEventListener('pointerdown', () => { if (sound) loadSounds(); }, { once: true });
 
 // test hook
